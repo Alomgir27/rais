@@ -7,6 +7,8 @@ import { formatMoney } from "@/lib/format";
 import { useCartStore } from "@/store/cart";
 import { addToCartAction } from "@/app/actions/cart";
 import { Button } from "@/components/ui/button";
+import { VirtualTryOn } from "@/components/product/virtual-try-on";
+import { FindMySize } from "@/components/product/find-my-size";
 
 const SIZE_GUIDE_ROWS = [
   { size: "S", chest: "36–38", waist: "30–32", inseam: "31" },
@@ -137,15 +139,25 @@ export function ProductPurchase({ product }: { product: ProductDetail }) {
       </div>
 
       <div>
-        <div className="mb-3 flex items-center justify-between">
+        <div className="mb-3 flex items-center justify-between gap-3">
           <p className="text-xs font-medium uppercase tracking-wide">Size</p>
-          <button
-            onClick={() => setShowSizeGuide(true)}
-            className="flex items-center gap-1 text-xs text-stone hover:text-ink"
-          >
-            <Ruler className="h-3.5 w-3.5" />
-            Size Guide
-          </button>
+          <div className="flex items-center gap-3">
+            <FindMySize
+              availableSizes={sizesForColor.map((v) => v.size)}
+              onSelectSize={(size) => {
+                setSelectedSize(size);
+                setFeedback(null);
+              }}
+            />
+            <button
+              type="button"
+              onClick={() => setShowSizeGuide(true)}
+              className="flex items-center gap-1 text-xs text-stone hover:text-ink"
+            >
+              <Ruler className="h-3.5 w-3.5" />
+              Size Guide
+            </button>
+          </div>
         </div>
         <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
           {sizesForColor.map((variant) => {
@@ -171,6 +183,14 @@ export function ProductPurchase({ product }: { product: ProductDetail }) {
           })}
         </div>
       </div>
+
+      <VirtualTryOn
+        productId={product.id}
+        productName={product.name}
+        garmentImageUrl={product.primaryImage?.url ?? null}
+        selectedSize={selectedSize}
+        selectedColor={selectedColor}
+      />
 
       <div className="flex items-center gap-4">
         <div className="flex items-center border border-line">

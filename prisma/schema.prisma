@@ -43,6 +43,8 @@ model User {
   orders        Order[]
   reviews       Review[]
   wishlistItems WishlistItem[]
+  tryOnLooks    TryOnLook[]
+  sizeProfile   SizeProfile?
 }
 
 model Account {
@@ -130,6 +132,7 @@ model Product {
   completeTheLookTo    CompleteTheLook[]   @relation("CompleteTheLookTo")
   wishlistItems        WishlistItem[]
   lookbookItems        LookbookItem[]
+  tryOnLooks           TryOnLook[]
 }
 
 model ProductVariant {
@@ -304,4 +307,39 @@ model NewsletterSubscriber {
   id        String   @id @default(cuid())
   email     String   @unique
   createdAt DateTime @default(now())
+}
+
+/** AI / demo virtual try-on result saved by a customer. */
+model TryOnLook {
+  id              String   @id @default(cuid())
+  userId          String
+  productId       String
+  size            String?
+  color           String?
+  personImageUrl  String
+  garmentImageUrl String
+  resultImageUrl  String
+  isDemo          Boolean  @default(false)
+  createdAt       DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([productId])
+}
+
+/** Optional body measurements for Find My Size recommendations. */
+model SizeProfile {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  heightCm     Int?
+  weightKg     Int?
+  chestCm      Int?
+  waistCm      Int?
+  preferredFit String   @default("regular") // slim | regular | relaxed
+  updatedAt    DateTime @updatedAt
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

@@ -20,7 +20,7 @@ export default async function AccountPage() {
     <div>
       <h1 className="text-3xl">Welcome back{session?.user?.name ? `, ${session.user.name}` : ""}</h1>
       <p className="mt-2 text-stone">
-        Manage your orders, wishlist, and account details.
+        Manage your orders, wishlist, saved looks, and account details.
       </p>
 
       <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">

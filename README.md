@@ -257,6 +257,26 @@ block the client-side cart from working.
 | `/admin/products`, `/admin/products/[id]` | Product & stock management            |
 | `/admin/orders`                  | Order management                               |
 
+## Virtual Try-On & Find My Size
+
+Product pages include:
+
+- **Try It On** — upload a selfie/full-body photo; with `FAL_KEY` set, fal.ai
+  FASHN v1.6 generates a real AI try-on. Without a key, a branded demo
+  preview is shown so the flow still works.
+- **Find My Size** — height/weight (+ optional chest/waist) → size recommendation
+  against the product’s available sizes; persists a `SizeProfile` when signed in.
+- **Save Look** — signed-in customers can save try-on results under
+  `/account/looks`.
+
+```bash
+# Optional — https://fal.ai/dashboard/keys
+FAL_KEY=your_fal_key
+```
+
+Customer photos upload via `/api/try-on/upload` (Cloudinary folder `rais/try-on`
+when configured; otherwise an inline data URL for the session).
+
 ## Design System
 
 - **Typography**: `Oswald` (display/brand, via `next/font/google`) + `DM Sans`

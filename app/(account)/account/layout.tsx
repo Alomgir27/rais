@@ -6,6 +6,7 @@ const navLinks = [
   { href: "/account", label: "Overview" },
   { href: "/account/orders", label: "Orders" },
   { href: "/account/wishlist", label: "Wishlist" },
+  { href: "/account/looks", label: "Saved Looks" },
 ];
 
 export default async function AccountLayout({
