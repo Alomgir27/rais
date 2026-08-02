@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 48" fill="none" role="img" aria-label="RAIS">
+  <!-- Selvedge twin bars -->
+  <rect x="0" y="4" width="7" height="40" fill="#111111"/>
+  <rect x="14" y="4" width="7" height="40" fill="#111111"/>
+  <!-- Wordmark -->
+  <text x="36" y="36" fill="#111111" font-family="Arial Black, Helvetica Neue, sans-serif" font-size="32" letter-spacing="0.28em">RAIS</text>
+</svg>
